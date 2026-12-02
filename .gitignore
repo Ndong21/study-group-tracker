@@ -1,0 +1,7 @@
+node_modules
+.next
+# Runtime data (keep students.json, it's the sample list)
+data/users.json
+data/groups.json
+data/sessions.json
+data/*.tmp

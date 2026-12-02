@@ -1,0 +1,31 @@
+import Link from 'next/link';
+import TopicBadge from './TopicBadge';
+import { formatDate, formatTime } from '@/lib/format';
+
+export default function SessionList({ groups, userId, empty }) {
+  if (!groups.length) return <p className="empty">{empty}</p>;
+  return (
+    <ul className="sessions">
+      {groups.map((g) => {
+        const mine = g.createdBy === userId;
+        return (
+          <li key={g.id} className="session">
+            <div className="session-when">
+              <span className="session-date">{formatDate(g.date)}</span>
+              <span className="session-time">{formatTime(g.time)}</span>
+            </div>
+            <div className="session-what">
+              <span className="session-name">{g.groupName}</span>
+              <span className="session-meta">
+                <TopicBadge topic={g.topic} />
+                <span>{g.invitees.length} invited</span>
+                <span>{mine ? 'You’re organizing' : 'You’re invited'}</span>
+              </span>
+            </div>
+            {mine && <Link className="btn btn-quiet" href={`/groups/${g.id}/edit`}>Edit</Link>}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

@@ -1,0 +1,14 @@
+[
+  { "id": "s01", "name": "Amara Okafor", "email": "amara.okafor@example.org" },
+  { "id": "s02", "name": "Liam Chen", "email": "liam.chen@example.org" },
+  { "id": "s03", "name": "Sofia Martínez", "email": "sofia.martinez@example.org" },
+  { "id": "s04", "name": "Noah Tremblay", "email": "noah.tremblay@example.org" },
+  { "id": "s05", "name": "Priya Raman", "email": "priya.raman@example.org" },
+  { "id": "s06", "name": "Ethan Nguyen", "email": "ethan.nguyen@example.org" },
+  { "id": "s07", "name": "Fatima Haddad", "email": "fatima.haddad@example.org" },
+  { "id": "s08", "name": "Lucas Silva", "email": "lucas.silva@example.org" },
+  { "id": "s09", "name": "Grace Kowalski", "email": "grace.kowalski@example.org" },
+  { "id": "s10", "name": "Mateo Rossi", "email": "mateo.rossi@example.org" },
+  { "id": "s11", "name": "Hana Sato", "email": "hana.sato@example.org" },
+  { "id": "s12", "name": "Jamal Williams", "email": "jamal.williams@example.org" }
+]
