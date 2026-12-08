@@ -115,6 +115,7 @@ export default function CalendarView({ groups, userId, initialMonth }) {
               <span className="session-meta">
                 <TopicBadge topic={g.topic} />
                 <span>{countGoing(g)} of {g.invitees.length} going</span>
+                <a href={`/api/groups/${g.id}/ics`}>Add to calendar</a>
               </span>
               {g.createdBy === userId
                 ? <Link className="btn btn-quiet" href={`/groups/${g.id}/edit`}>Edit session</Link>
