@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import TopicBadge from './TopicBadge';
+import RsvpButtons from './RsvpButtons';
 import { formatDate, formatTime } from '@/lib/format';
+import { countGoing } from '@/lib/rsvp';
 
-export default function SessionList({ groups, userId, empty }) {
+export default function SessionList({ groups, userId, userEmail, empty }) {
   if (!groups.length) return <p className="empty">{empty}</p>;
   return (
     <ul className="sessions">
@@ -18,11 +20,15 @@ export default function SessionList({ groups, userId, empty }) {
               <span className="session-name">{g.groupName}</span>
               <span className="session-meta">
                 <TopicBadge topic={g.topic} />
-                <span>{g.invitees.length} invited</span>
+                <span>{countGoing(g)} of {g.invitees.length} going</span>
+                {g.location && <span>{g.location}</span>}
+                <a href={`/api/groups/${g.id}/ics`}>Add to calendar</a>
                 <span>{mine ? 'You’re organizing' : 'You’re invited'}</span>
               </span>
             </div>
-            {mine && <Link className="btn btn-quiet" href={`/groups/${g.id}/edit`}>Edit</Link>}
+            {mine
+              ? <Link className="btn btn-quiet" href={`/groups/${g.id}/edit`}>Edit</Link>
+              : <RsvpButtons groupId={g.id} initialStatus={g.rsvps?.[userEmail]} />}
           </li>
         );
       })}
